@@ -8,7 +8,7 @@ using ModUtil;
 using Presets;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(Mod), "M2 Bradley Extended", "0.9.6E", "ATLAS")]
+[assembly: MelonInfo(typeof(Mod), "M2 Bradley Extended", "0.9.6F", "ATLAS")]
 [assembly: MelonGame("Radian Simulations LLC", "GHPC")]
 
 namespace M2BradleyExtended
