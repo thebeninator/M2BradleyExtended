@@ -355,6 +355,10 @@ namespace M2BradleyExtended
                 GHPC.Weapons.AmmoRack tow_rack = tow_feed.ReadyRack;
                 AmmoType.AmmoClip tow_clip = Ammo.tow_missiles[tow_type].ClipType;
 
+                //OTAManager ota_manager = go.AddComponent<OTAManager>();
+                //ota_manager.AmmoCachedIdx = tow_clip.MinimalPattern[0].AmmoType.CachedIndex;
+                //ota_manager.WeaponIdx = 1;
+
                 tow_rack.ClipTypes[0] = tow_clip;
                 tow_rack.StoredClips = new List<AmmoType.AmmoClip>()
                 {

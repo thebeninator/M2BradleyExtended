@@ -126,6 +126,7 @@
     <Compile Include="Main.cs" />
     <Compile Include="ModUtil\Module.cs" />
     <Compile Include="ModUtil\ModuleManager.cs" />
+    <Compile Include="OverflyTopAttack.cs" />
     <Compile Include="Presets\PresetManager.cs" />
     <Compile Include="Presets\PresetTemplate.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
