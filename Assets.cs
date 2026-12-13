@@ -1,13 +1,12 @@
-﻿using GHPC;
-using GHPC.Camera;
-using GHPC.Vehicle;
-using MelonLoader.Utils;
-using System.IO;
+﻿using System.IO;
 using System.Linq;
-using UnityEngine;
-using GHPC.Weaponry;
-using ModUtil;
+using GHPC.Camera;
 using GHPC.Equipment;
+using GHPC.Vehicle;
+using GHPC.Weaponry;
+using MelonLoader.Utils;
+using ModUtil;
+using UnityEngine;
 using UnityEngine.UI;
 using VanillaAssetUtil.AssetUtil;
 
@@ -15,43 +14,45 @@ namespace M2BradleyExtended
 {
     internal sealed class Assets : Module
     {
-        public static Mesh m2_bradley_smr_cleaned;
-        public static Mesh m2_bradley_smr_cleaned_enhanced;
-        public static Mesh m2_bradley_smr_cleaned_enhanced_ibas;
-        public static Mesh m2_bradley_smr_cleaned_ibas;
-        public static Mesh m2_bradley_smr_cleaned_sheridan;
-        public static Mesh m2_bradley_hull_side_modified;
-        public static Mesh m2_bradley_hull_side_applique_modified;
-        public static GameObject m2a2_armour_kit;
-        public static GameObject m2_sheridan_kit;
+        internal static Mesh m2_bradley_smr_cleaned;
+        internal static Mesh m2_bradley_smr_cleaned_enhanced;
+        internal static Mesh m2_bradley_smr_cleaned_enhanced_ibas;
+        internal static Mesh m2_bradley_smr_cleaned_ibas;
+        internal static Mesh m2_bradley_smr_cleaned_sheridan;
+        internal static Mesh m2_bradley_hull_side_modified;
+        internal static Mesh m2_bradley_hull_side_applique_modified;
+        internal static GameObject m2a2_armour_kit;
+        internal static GameObject m2_sheridan_kit;
 
-        public static GameObject ibas_hud;
-        public static TMPro.TMP_FontAsset ibas_font;
+        internal static GameObject ibas_hud;
+        internal static TMPro.TMP_FontAsset ibas_font;
 
-        public static GameObject javelin_hud;
-        public static GameObject javelin_mode_hud;
+        internal static GameObject javelin_hud;
+        internal static GameObject javelin_mode_hud;
 
-        public static ArmorCodexScriptable US_generic_hhs;
+        internal static ArmorCodexScriptable US_generic_hhs;
 
-        public static AmmoCodexScriptable m791_round_codex;
-        public static AmmoCodexScriptable m792_round_codex;
-        //public static AmmoClipCodexScriptable m791_70_clip_codex;
-        //public static AmmoClipCodexScriptable m791_50_clip_codex;
-        //public static AmmoClipCodexScriptable m791_230_clip_codex;
+        internal static AmmoCodexScriptable m791_round_codex;
+        internal static AmmoCodexScriptable m792_round_codex;
+        //internal static AmmoClipCodexScriptable m791_70_clip_codex;
+        //internal static AmmoClipCodexScriptable m791_50_clip_codex;
+        //internal static AmmoClipCodexScriptable m791_230_clip_codex;
 
-        public static AmmoCodexScriptable itow_round_codex;
+        internal static AmmoCodexScriptable itow_round_codex;
 
-        public static AmmoCodexScriptable atow_round_codex;
+        internal static AmmoCodexScriptable atow_round_codex;
 
-        public static AmmoCodexScriptable br412d_round_codex;
+        internal static AmmoCodexScriptable br412d_round_codex;
 
-        public static Material flir_blit_mat_green;
+        internal static Material flir_blit_mat_green;
 
-        public static GameObject muzzle_flash_125;
+        internal static GameObject muzzle_flash_125;
 
-        public static GameObject m913_prefab;
+        internal static GameObject m913_prefab;
 
-        public static GameObject airburst_text_ui;
+        internal static GameObject airburst_text_ui;
+
+        internal static FMOD.Sound xm913_shot_interior;
 
         private static AssetBundle m2_extended_assets;
         private static AssetBundle sheridan_kit_assets;
@@ -133,6 +134,13 @@ namespace M2BradleyExtended
             rect_transform.anchorMin = Vector2.zero;
             rect_transform.anchorMax = Vector2.zero;
 
+            var corSystem = FMODUnity.RuntimeManager.CoreSystem;
+
+            corSystem.createSound(
+                Path.Combine(MelonEnvironment.ModsDirectory + "/M2Extended", "gun_m913_interior.wav"), 
+                FMOD.MODE._3D_IGNOREGEOMETRY, out xm913_shot_interior);
+            xm913_shot_interior.set3DMinMaxDistance(300f, 550f);
+
             //m791_70_clip_codex = Resources.FindObjectsOfTypeAll<AmmoClipCodexScriptable>().Where(o => o.name == "clip_M791_70rd_load").First();
             //m791_50_clip_codex = Resources.FindObjectsOfTypeAll<AmmoClipCodexScriptable>().Where(o => o.name == "clip_M791_50rd_box").First();
             //m791_230_clip_codex = Resources.FindObjectsOfTypeAll<AmmoClipCodexScriptable>().Where(o => o.name == "clip_M791_230rd_load").First();
@@ -145,11 +153,6 @@ namespace M2BradleyExtended
             //_125mm_muzzle_flash.SetActive(false);
             //muzzle_flash_125 = GameObject.Instantiate(t64.transform.Find("---MAIN GUN SCRIPTS---/125mm Gun 2A46M/GameObject/105mm Muzzle Flash").gameObject);
             //_125mm_muzzle_flash.SetActive(true);
-        }
-
-        public override void UnloadDynamicAssets()
-        {
-
         }
 
         public override void LoadDynamicAssets()

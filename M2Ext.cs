@@ -1,5 +1,8 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using FMOD;
+using FMODUnity;
+using GHPC.Camera;
 using GHPC.Equipment.Optics;
 using GHPC.Player;
 using GHPC.State;
@@ -8,6 +11,7 @@ using GHPC.Utility;
 using GHPC.Vehicle;
 using GHPC.Weaponry;
 using GHPC.Weapons;
+using HarmonyLib;
 using M2BradleyExtended.Airburst;
 using MelonLoader;
 using ModUtil;
@@ -16,6 +20,48 @@ using UnityEngine;
 
 namespace M2BradleyExtended
 {
+    [HarmonyPatch(typeof(WeaponAudio), "FinalStartLoop")]
+    internal class XM913Audio
+    {
+        private static bool Prefix(WeaponAudio __instance)
+        {
+            if (__instance.SingleShotMode && __instance.LoopEventPath == "xm913")
+            {
+                WeaponAudio current_player_wpn_audio = PlayerInput.Instance.CurrentPlayerWeapon.Weapon.WeaponSound;
+                bool is_player_instance = __instance.GetInstanceID() == current_player_wpn_audio.GetInstanceID();
+                bool interior = !CameraManager._instance.ExteriorMode && is_player_instance;
+
+                if (!interior) return true;
+
+                var cor_system = RuntimeManager.CoreSystem;
+
+                Vector3 vec = __instance.transform.position;
+
+                VECTOR fmod_pos = new VECTOR();
+                fmod_pos.x = vec.x;
+                fmod_pos.y = vec.y;
+                fmod_pos.z = vec.z;
+
+                VECTOR vel = new VECTOR();
+                vel.x = 0f;
+                vel.y = 0f;
+                vel.z = 0f;
+                FMOD.Channel new_channel;
+
+                cor_system.playSound(Assets.xm913_shot_interior, Mod.AudioChannelGroup, true, out new_channel);
+
+                new_channel.setVolume(Mod.AudioSettingsManager._previousVolume);
+                new_channel.set3DAttributes(ref fmod_pos, ref vel);
+                new_channel.setPaused(false);
+                new_channel.clearHandle();
+
+                return false;
+            }
+
+            return true;
+        }
+    }
+
     internal sealed class M2Ext : Module
     {
         static PresetManager<M2Preset> preset_manager;
@@ -41,7 +87,7 @@ namespace M2BradleyExtended
         static MelonPreferences_Entry<bool> green_thermals;
         static MelonPreferences_Entry<bool> clear_thermals;
         internal static MelonPreferences_Entry<bool> alternative_tracking_gate_controls;
-
+        
         public static void Config(MelonPreferences_Category cfg) {
             m2_patch = cfg.CreateEntry<bool>("M2 Bradley Patch", true);
             use_preset_pool = cfg.CreateEntry<bool>("Use Preset Bundle", false);
@@ -160,6 +206,7 @@ namespace M2BradleyExtended
                 bushmaster.BaseDeviationAngle = 0.065f / 2.2f;
                 bushmaster.WeaponSound._singleShotMode = true;
                 bushmaster.WeaponSound.SingleShotEventPaths[0] = "event:/Weapons/canon_73mm-2A28Grom";
+                bushmaster.WeaponSound.LoopEventPath = "xm913";
                 bushmaster.Impulse = 7500f;
                 bushmaster.RecoilBlurMultiplier = 1.55f;
                 bushmaster.Feed._totalCycleTime = 0.4f;
@@ -355,9 +402,11 @@ namespace M2BradleyExtended
                 GHPC.Weapons.AmmoRack tow_rack = tow_feed.ReadyRack;
                 AmmoType.AmmoClip tow_clip = Ammo.tow_missiles[tow_type].ClipType;
 
-                //OTAManager ota_manager = go.AddComponent<OTAManager>();
-                //ota_manager.AmmoCachedIdx = tow_clip.MinimalPattern[0].AmmoType.CachedIndex;
-                //ota_manager.WeaponIdx = 1;
+                if (tow_type == "TOW2B") {
+                    OTAManager ota_manager = go.AddComponent<OTAManager>();
+                    ota_manager.AmmoCachedIdx = Ammo.tow2b_round_codex.AmmoType.CachedIndex;
+                    ota_manager.WeaponIdx = 1;
+                }
 
                 tow_rack.ClipTypes[0] = tow_clip;
                 tow_rack.StoredClips = new List<AmmoType.AmmoClip>()

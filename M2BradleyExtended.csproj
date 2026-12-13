@@ -39,6 +39,12 @@
     <Reference Include="Assembly-CSharp-Publicized">
       <HintPath>D:\GHPC MODDED\GHPC_Data\Managed\publicized_assemblies\Assembly-CSharp-Publicized.dll</HintPath>
     </Reference>
+    <Reference Include="FMODUnity">
+      <HintPath>D:\GHPC MODDED\GHPC_Data\Managed\FMODUnity.dll</HintPath>
+    </Reference>
+    <Reference Include="FMODUnityResonance">
+      <HintPath>D:\GHPC MODDED\GHPC_Data\Managed\FMODUnityResonance.dll</HintPath>
+    </Reference>
     <Reference Include="MelonLoader">
       <HintPath>D:\GHPC MODDED\MelonLoader\net35\MelonLoader.dll</HintPath>
     </Reference>
