@@ -39,6 +39,12 @@
     <Reference Include="Assembly-CSharp-Publicized">
       <HintPath>D:\GHPC MODDED\GHPC_Data\Managed\publicized_assemblies\Assembly-CSharp-Publicized.dll</HintPath>
     </Reference>
+    <Reference Include="FMODUnity">
+      <HintPath>D:\GHPC MODDED\GHPC_Data\Managed\FMODUnity.dll</HintPath>
+    </Reference>
+    <Reference Include="FMODUnityResonance">
+      <HintPath>D:\GHPC MODDED\GHPC_Data\Managed\FMODUnityResonance.dll</HintPath>
+    </Reference>
     <Reference Include="MelonLoader">
       <HintPath>D:\GHPC MODDED\MelonLoader\net35\MelonLoader.dll</HintPath>
     </Reference>
@@ -53,7 +59,7 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Xml" />
-    <Reference Include="Tomlet, Version=5.1.2.0, Culture=neutral, processorArchitecture=MSIL">
+    <Reference Include="Tomlet, Version=6.2.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>D:\GHPC MODDED\MelonLoader\net35\Tomlet.dll</HintPath>
     </Reference>
@@ -126,6 +132,7 @@
     <Compile Include="Main.cs" />
     <Compile Include="ModUtil\Module.cs" />
     <Compile Include="ModUtil\ModuleManager.cs" />
+    <Compile Include="OverflyTopAttack.cs" />
     <Compile Include="Presets\PresetManager.cs" />
     <Compile Include="Presets\PresetTemplate.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

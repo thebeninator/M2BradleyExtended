@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Linq;
+using GHPC.Audio;
 using GHPC.State;
 using GHPC.Vehicle;
 using M2BradleyExtended;
@@ -8,13 +9,16 @@ using ModUtil;
 using Presets;
 using UnityEngine;
 
-[assembly: MelonInfo(typeof(Mod), "M2 Bradley Extended", "0.9.6E", "ATLAS")]
+[assembly: MelonInfo(typeof(Mod), "M2 Bradley Extended", "0.9.7", "ATLAS")]
 [assembly: MelonGame("Radian Simulations LLC", "GHPC")]
 
 namespace M2BradleyExtended
 {
     public class Mod : MelonMod
     {
+        internal static AudioSettingsManager AudioSettingsManager;
+        internal static FMOD.ChannelGroup AudioChannelGroup;
+
         private ModuleManager module_manager;
         public static Vehicle[] vics;
         public static MelonPreferences_Category cfg;
@@ -22,6 +26,10 @@ namespace M2BradleyExtended
 
         internal IEnumerator OnGameReady(GameState _)
         {
+            GameObject game_manager = GameObject.Find("_APP_GHPC_");
+
+            AudioSettingsManager = game_manager.GetComponent<AudioSettingsManager>();
+
             vics = GameObject.FindObjectsByType<Vehicle>(FindObjectsSortMode.None);
 
             yield break;

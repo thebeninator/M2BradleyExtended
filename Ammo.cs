@@ -1,17 +1,13 @@
-using System;
+﻿using System.Collections;
 using System.Collections.Generic;
-using System.Reflection;
-using UnityEngine;
-using GHPC.Weaponry;
-using ModUtil;
-using GHPC.Effects;
-using MelonLoader;
-using GHPC.Weapons;
-using GHPC;
-using GHPC.Equipment;
 using System.Linq;
-using System.Collections;
+using GHPC;
+using GHPC.Effects;
 using GHPC.State;
+using GHPC.Weaponry;
+using GHPC.Weapons;
+using ModUtil;
+using UnityEngine;
 
 namespace M2BradleyExtended
 {
@@ -43,6 +39,7 @@ namespace M2BradleyExtended
         public static AmmoType towff_mp_dir_ammo = new AmmoType();
 
         private static AmmoType tow2b_ammo = new AmmoType();
+        public static AmmoType tow2b_efp_ammo = new AmmoType();
         public static AmmoCodexScriptable tow2b_round_codex;
         public static AmmoClipCodexScriptable tow2b_clip_codex;
         public static AmmoCodexScriptable m409a1_round_codex;
@@ -196,6 +193,74 @@ namespace M2BradleyExtended
             tow2_clip_codex.ClipType = tow2_clip;
 
             tow_missiles.Add("TOW2", tow2_clip_codex);
+        }
+
+        private static void TOW2B()
+        {
+            tow2b_efp_ammo.Name = "TOW-2B Explosively Formed Penetrator";
+            tow2b_efp_ammo.Category = AmmoType.AmmoCategory.ShapedCharge;
+            tow2b_efp_ammo.SectionalArea = 0.0022f;
+            tow2b_efp_ammo.RhaPenetration = 115f;
+            tow2b_efp_ammo.SpallMultiplier = 0.5f;
+            tow2b_efp_ammo.MaxSpallRha = 25f;
+            tow2b_efp_ammo.MinSpallRha = 7f;
+            tow2b_efp_ammo.NutationPenaltyDistance = 0f;
+            tow2b_efp_ammo.CachedIndex = -1;
+            tow2b_efp_ammo.ImpactDecalDescriptor = new ImpactDecalsManager.ImpactDecalDescriptor()
+            {
+                HasImpactDecal = true,
+                DecalCategory = ImpactDecalsManager.DecalCategory.HEAT,
+                DecalImpactAngle = ImpactDecalsManager.DecalImpactAngle.High,
+                DecalType = ImpactDecalsManager.DecalType.Dent,
+                Flags = ImpactDecalsManager.DecalModifierFlags.Medium,
+                MinFilterStrictness = ImpactDecalsManager.DecalFilterStrictness.Low
+            };
+
+            tow2b_efp_ammo.ImpactEffectDescriptor = new ParticleEffectsManager.ImpactEffectDescriptor()
+            {
+                HasImpactEffect = true,
+                EffectSize = ParticleEffectsManager.EffectSize.Autocannon,
+                ImpactCategory = ParticleEffectsManager.Category.Heat,
+                MinFilterStrictness = ParticleEffectsManager.FilterStrictness.Low,
+                Flags = ParticleEffectsManager.ImpactModifierFlags.Medium
+            };
+
+            Util.CacheAmmo(tow2b_efp_ammo);
+
+            Util.ShallowCopy(tow2b_ammo, Assets.itow_round_codex.AmmoType);
+            tow2b_ammo.Category = AmmoType.AmmoCategory.Explosive;
+            tow2b_ammo.CachedIndex = -1;
+            tow2b_ammo.RhaPenetration = 15f;
+            tow2b_ammo.MuzzleVelocity = 329f;
+            tow2b_ammo.TntEquivalentKg = 4.41f;
+            tow2b_ammo.SpallMultiplier = 2.5f;
+            tow2b_ammo.NoisePowerX = 30f;
+            tow2b_ammo.NoisePowerY = 15f;
+            tow2b_ammo.TurnSpeed = 0.18f;
+            tow2b_ammo.Flight = AmmoType.FlightPattern.Hump;
+            tow2b_ammo.LoiterAltitude = 2.5f;
+            tow2b_ammo.GuidanceNoLoiterRange = -9999f;
+            tow2b_ammo.LoiterEndDistance = -9999f;
+            tow2b_ammo.Name = "BGM-71F TOW-2B";
+            tow2b_ammo.NoLeadCompensation = true;
+            Util.CacheAmmo(tow2b_ammo);
+
+            if (tow2b_round_codex != null) return;
+
+            tow2b_round_codex = ScriptableObject.CreateInstance<AmmoCodexScriptable>();
+            tow2b_round_codex.AmmoType = tow2b_ammo;
+            tow2b_round_codex.name = "tow2b_ammo";
+
+            AmmoType.AmmoClip tow2b_clip = new AmmoType.AmmoClip();
+            tow2b_clip.Capacity = 30;
+            tow2b_clip.Name = "BGM-71F TOW-2B";
+            tow2b_clip.MinimalPattern = new AmmoCodexScriptable[1];
+            tow2b_clip.MinimalPattern[0] = tow2b_round_codex;
+            tow2b_clip_codex = ScriptableObject.CreateInstance<AmmoClipCodexScriptable>();
+            tow2b_clip_codex.name = "tow2b_clip";
+            tow2b_clip_codex.ClipType = tow2b_clip;
+
+            tow_missiles.Add("TOW2B", tow2b_clip_codex);
         }
 
         private static void TOW2A()
